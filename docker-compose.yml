@@ -1,0 +1,11 @@
+services:
+  blazorapp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: blazorapp:latest
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+    restart: unless-stopped
