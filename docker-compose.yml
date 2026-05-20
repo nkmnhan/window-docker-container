@@ -5,7 +5,12 @@ services:
       dockerfile: Dockerfile
     image: blazorapp:latest
     ports:
-      - "8080:8080"
+      - "8443:8443"
+    volumes:
+      - ./dev-certs/certs:C:\certs:ro
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=https://+:8443
+      - Kestrel__Certificates__Default__Path=C:\certs\localhost.pem
+      - Kestrel__Certificates__Default__KeyPath=C:\certs\localhost-key.pem
     restart: unless-stopped

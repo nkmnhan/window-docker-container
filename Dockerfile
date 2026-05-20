@@ -22,10 +22,8 @@ RUN [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tl
 
 ENV DOTNET_ROOT=C:\dotnet10
 ENV PATH=C:\dotnet10;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem
-ENV ASPNETCORE_URLS=http://+:8080
-ENV ASPNETCORE_ENVIRONMENT=Production
 
 WORKDIR /app
 COPY --from=build /app/publish .
-EXPOSE 8080
+EXPOSE 8443
 ENTRYPOINT ["C:\\dotnet10\\dotnet.exe", "BlazorApp.dll"]
